@@ -1,0 +1,37 @@
+<div class="modal-backdrop" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h2>{{ professorToEdit ? 'Editar Professor' : 'Adicionar Novo Professor' }}</h2>
+    <form [formGroup]="professorForm">
+      <div class="form-field">
+        <label for="nomeCompleto">Nome Completo</label>
+        <!-- Mantido nome_completo, que está correto no TS -->
+        <input id="nomeCompleto" type="text" formControlName="nome_completo" placeholder="Nome do professor">
+      </div>
+
+      <div class="form-field">
+        <label for="escolaVinculada">Instituição</label>
+        <!-- Mantido escola_vinculada, que está correto no TS -->
+        <input id="escolaVinculada" type="text" formControlName="escola_vinculada" placeholder="Ex: UCSAL, UFBA">
+      </div>
+
+      <div class="form-field">
+        <label for="numeroRegistro">Registro</label>
+        <input id="numeroRegistro" type="number" formControlName="numero_registro" placeholder="0000000">
+      </div>
+
+      <div class="form-field">
+        <label for="status">Status</label>
+        <select id="status" formControlName="ativo">
+          <option [value]="true">Ativo</option>
+          <option [value]="false">Inativo</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="save-button" (click)="onSave()" [disabled]="professorForm.invalid">
+          {{ professorToEdit ? 'Salvar Alterações' : '+ Adicionar Professor' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

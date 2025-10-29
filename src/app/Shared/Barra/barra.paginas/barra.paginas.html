@@ -1,0 +1,21 @@
+<div class="barra-wrapper" [class.aberta]="estaAberta">
+  <div class="barra-resumo barra-generica" (click)="handleClick()">
+    <div class="barra-info">
+      <h2>{{ title }}</h2>
+
+      @if(subtitle) {
+        <p class="subtitle">{{ subtitle }}</p>
+      }
+    </div>
+
+    @if(showArrow) {
+      <div class="icone-seta" [class.aberta]="estaAberta">▶</div>
+    }
+  </div>
+
+  @if(estaAberta) {
+    <div class="barra-detalhes">
+      <ng-content></ng-content>
+    </div>
+  }
+</div>
