@@ -1,18 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PaginaDisciplina } from './pagina.disciplina';
+import { DisciplinasComponent } from './pagina.disciplina';
+import { DisciplinaService } from '../../Services/disciplina.service';
 
 describe('PaginaDisciplina', () => {
-  let component: PaginaDisciplina;
-  let fixture: ComponentFixture<PaginaDisciplina>;
+  let component: DisciplinasComponent;
+  let fixture: ComponentFixture<DisciplinasComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PaginaDisciplina]
+      imports: [DisciplinasComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PaginaDisciplina);
+    fixture = TestBed.createComponent(DisciplinasComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

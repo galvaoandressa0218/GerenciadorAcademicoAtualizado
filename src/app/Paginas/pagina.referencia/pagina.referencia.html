@@ -17,6 +17,7 @@
         <span>{{ ref.autor }}</span>
         <span>{{ ref.tipo }}</span>
         <span>{{ ref.edicao }}</span>
+     
         <span>{{ ref.categoria }}</span>
         <div class="arrow-cell">
           <svg class="arrow-icon" [class.expanded]="expandedReferenciaId() === ref.id" viewBox="0 0 24 24">
@@ -28,20 +29,23 @@
       @if(expandedReferenciaId() === ref.id) {
       <div class="item-details">
         <div class="details-text">
-          <p><strong>Autor(es):</strong> {{ ref.autor }}</p>
+ 
+          <p><strong>Autor(es):</strong> {{ ref.autor }}</p> [cite: 679]
           <p><strong>Título Completo:</strong> {{ ref.titulo }}</p>
           <p><strong>Edição:</strong> {{ ref.edicao }}</p>
           <p><strong>Local:</strong> {{ ref.local }}</p>
           <p><strong>Editora:</strong> {{ ref.editora }}</p>
           <p><strong>Ano:</strong> {{ ref.ano }}</p>
           <p><strong>ISBN:</strong> {{ ref.isbn }}</p>
+         
           <p><strong>Categoria:</strong> {{ ref.categoria }}</p>
           @if(ref.url) {
           <p><strong>Link:</strong> <a [href]="ref.url" target="_blank">{{ ref.url }}</a></p>
           }
           <p><strong>Tipo:</strong> {{ ref.tipo }}</p>
         </div>
-        <div class="details-actions" *ngIf="isProfessor">
+        
+        <div class="details-actions" *ngIf="isProfessor || isAdmin">
            <button class="btn-action btn-edit" (click)="handleEdit(ref); $event.stopPropagation()">Editar</button>
            <button class="btn-action btn-delete" (click)="handleDelete(ref.id); $event.stopPropagation()">Excluir</button>
         </div>
@@ -51,7 +55,7 @@
     }
   </div>
 
-  <footer class="footer-actions" *ngIf="isProfessor">
+  <footer class="footer-actions" *ngIf="isProfessor || isAdmin">
     <app-botao-adicionar [textoBotao]="'+ Adicionar Referências'" (clickEvent)="openAddModal()">
     </app-botao-adicionar>
   </footer>

@@ -6,12 +6,15 @@ import { Disciplina } from '../../Core/Model/disciplina.model';
 import { AuthService } from '../../Services/auth.service';
 import { ProgramaService } from '../../Services/programa.service';
 import { BotaoAdicionarComponent } from '../../Shared/Botão/botao.adicionar/botao.adicionar';
+// VERIFIQUE ESTA LINHA: Deve ser FormularioAdicionarDisciplinaComponent
+import { FormularioAdicionarDisciplinaComponent } from '../../Shared/Formulario/formulario.adicionar-disciplina/formulario.adicionar-disciplina';
 
 
 @Component({
   selector: 'app-materias-cadastradas',
   standalone: true,
-  imports: [CommonModule, BotaoAdicionarComponent],
+  // VERIFIQUE ESTA LINHA: Deve ser FormularioAdicionarDisciplinaComponent
+  imports: [CommonModule, BotaoAdicionarComponent, FormularioAdicionarDisciplinaComponent],
   templateUrl: './pagina.materia-cadastrada.html',
   styleUrls: ['./pagina.materia-cadastrada.css']
 })
@@ -32,6 +35,7 @@ export class MateriasCadastradasComponent implements OnInit {
   }
 
   loadMaterias(): void {
+    this.isLoading.set(true);
     this.disciplinaService.getDisciplinas().subscribe({
       next: (data) => {
         this.materias.set(data);
@@ -45,7 +49,7 @@ export class MateriasCadastradasComponent implements OnInit {
   }
 
   navigateToDetail(materia: Disciplina): void {
-    this.router.navigate(['/app/materia', materia.id]);
+    this.router.navigate(['/app/materia', materia.id_disciplina]);
   }
 
   openAddModal(): void {
@@ -58,8 +62,8 @@ export class MateriasCadastradasComponent implements OnInit {
   }
 
   handleSaveNewDiscipline(disciplinaData: Partial<Disciplina>): void {
-    const operation = disciplinaData.id
-      ? this.disciplinaService.atualizarDisciplina(disciplinaData.id, disciplinaData)
+    const operation = disciplinaData.id_disciplina
+      ? this.disciplinaService.atualizarDisciplina(disciplinaData.id_disciplina, disciplinaData)
       : this.disciplinaService.criarDisciplina(disciplinaData);
 
     operation.subscribe({

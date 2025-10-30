@@ -86,3 +86,40 @@
 .save-button:hover {
   background-color: #e67e22;
 }
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; /* Espaço entre campos na mesma linha */
+    margin-bottom: 15px; /* Espaço abaixo da linha */
+  }
+  .form-field {
+    flex: 1; /* Faz os campos dividirem o espaço */
+    min-width: calc(50% - 10px); /* Garante que caibam 2 por linha */
+    display: flex;
+    flex-direction: column;
+  }
+  .form-field.full-width {
+    min-width: 100%; /* Faz o campo ocupar a largura toda */
+    margin-bottom: 15px; /* Espaço abaixo do campo de largura total */
+  }
+  /* Estilos para inputs e selects (para consistência) */
+  input, select, textarea { 
+    background-color: #e0e0e0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 14px;
+    font-size: 1rem;
+    color: #333;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  textarea {
+    resize: vertical; /* Permite redimensionar só verticalmente */
+  }
+  label {
+      margin-bottom: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #f0f0f0;
+  }

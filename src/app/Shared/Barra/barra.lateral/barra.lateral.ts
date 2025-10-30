@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../Services/auth.service';
-//AUTENTICAÇÃO DESATIVA
+
 interface NavItem {
   icon: string; 
   label: string;
@@ -25,7 +25,7 @@ export class BarraLateralComponent {
     { icon: 'home', label: 'Página inicial', route: '/app/cursos' },
     { icon: 'people', label: 'Professores', route: '/app/professores' },
     { icon: 'menu_book', label: 'Disciplinas', route: '/app/disciplinas' },
-    { icon: 'calendar_today', label: 'Cronogramas', route: '/app/cronogramas' },
+    { icon: 'calendar_today', label: 'Cronogramas', route: '/app/materias-cadastradas' },
     { icon: 'grid_view', label: 'Matrizes Curriculares', route: '/app/matrizes-curriculares' },
     { icon: 'import_contacts', label: 'Referencias bibliograficas', route: '/app/referencias-bibliograficas' }
   ];

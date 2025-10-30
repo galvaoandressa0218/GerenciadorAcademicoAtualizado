@@ -1,9 +1,11 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router } from '@angular/router';
-import { switchMap, of } from 'rxjs';
+// Adicionado RouterLink para navegação da lista para o detalhe
+import { ActivatedRoute, Router, RouterLink } from '@angular/router'; 
+import { switchMap, of, map } from 'rxjs';
 import { MatrizCurricularService } from '../../Services/matriz.service';
-import { MatrizCurricular } from '../../Core/Model/matriz.model';
+// Importa ambas as interfaces
+import { MatrizCurricular, MatrizCurricularSummary } from '../../Core/Model/matriz.model'; 
 import { OrganizarMatrizComponent } from '../../Shared/Botão/botao.organizar/botao.organizar';
 import { BarraCliqueComponent } from '../../Shared/Barra/barra.paginas/barra.paginas';
 import { BotaoAdicionarComponent } from '../../Shared/Botão/botao.adicionar/botao.adicionar';
@@ -15,7 +17,9 @@ import { BotaoAdicionarComponent } from '../../Shared/Botão/botao.adicionar/bot
     CommonModule,
     OrganizarMatrizComponent,
     BarraCliqueComponent,
-    ],
+    BotaoAdicionarComponent,
+    RouterLink // Adicionado RouterLink aos imports
+  ],
   templateUrl: './pagina.matriz-curricular.html',
   styleUrls: ['./pagina.matriz-curricular.css']
 })
@@ -24,54 +28,76 @@ export class MatrizCurricularComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
 
+  // Sinais para a Visualização Detalhada
   public matriz = signal<MatrizCurricular | null>(null);
-  public isLoading = signal(true);
-  public error = signal<string | null>(null);
   public openSemesterIndex = signal<number | null>(null);
   public isOrganizarModalVisible = signal(false);
 
+  // Sinais para a Visualização em Lista
+  public matrizesList = signal<MatrizCurricularSummary[]>([]); 
+  public isListView = signal(false); // Sinal para controlar qual view mostrar
+
+  // Sinais Comuns
+  public isLoading = signal(true);
+  public error = signal<string | null>(null);
+
   ngOnInit(): void {
-    this.loadMatriz();
-  }
-
-  private loadMatriz(): void {
     this.route.paramMap.pipe(
-      switchMap(params => {
-        const id = params.get('id');
+      // Verifica se existe um parâmetro 'id' na rota
+      map(params => {
+        const idParam = params.get('id'); 
         const isCursoRoute = this.router.url.includes('/matriz-curricular/curso/');
-        
-        if (!id) {
-          this.error.set('Nenhum ID fornecido na URL.');
-          this.isLoading.set(false);
-          return of(null);
-        }
-
+        return { idParam, isCursoRoute };
+      }),
+      // Com base na existência do ID, decide qual serviço chamar
+      switchMap(({ idParam, isCursoRoute }) => {
         this.isLoading.set(true);
         this.error.set(null);
+        this.matriz.set(null);      // Reseta a view de detalhe
+        this.matrizesList.set([]);  // Reseta a view de lista
 
-        if (isCursoRoute) {
-          return this.matrizService.getMatrizByCursoId(Number(id));
+        if (idParam) {
+          // MODO DETALHE: Se tem ID, carrega os detalhes
+          this.isListView.set(false);
+          const id = Number(idParam);
+          if (isCursoRoute) {
+            return this.matrizService.getMatrizByCursoId(id); // Busca por ID do curso
+          } else {
+            return this.matrizService.getMatrizById(id);      // Busca por ID da matriz
+          }
         } else {
-          return this.matrizService.getMatrizById(Number(id));
+          // MODO LISTA: Se não tem ID, carrega todas as matrizes
+          this.isListView.set(true);
+          // Chama getAllMatrizes e mapeia para Observable<null> para satisfazer o switchMap
+          // A lista é armazenada no sinal 'matrizesList'
+          return this.matrizService.getAllMatrizes().pipe(
+            map(list => {
+              this.matrizesList.set(list);
+              return null; // Retorna null para a stream principal (que espera MatrizCurricular)
+            })
+          );
         }
       })
     ).subscribe({
-      next: (data) => {
-        if (data) {
+      next: (data: MatrizCurricular | null) => { 
+        // Se 'data' não for nulo, estamos na view de detalhe
+        if (data) { 
           this.matriz.set(data);
-        } else if (!this.error()) {
-          this.error.set('Matriz não encontrada.');
+        } else if (!this.isListView() && !this.error()) {
+           // Só mostra erro "não encontrada" se estávamos esperando detalhes
+           this.error.set('Matriz não encontrada.');
         }
         this.isLoading.set(false);
       },
       error: (err) => {
-        console.error('Falha ao carregar matriz:', err);
-        this.error.set('Não foi possível carregar os detalhes da matriz curricular.');
+        console.error('Falha ao carregar matriz(es):', err);
+        this.error.set('Não foi possível carregar os dados.');
         this.isLoading.set(false);
       }
     });
   }
 
+  // --- Métodos para a Visualização Detalhada ---
   toggleSemester(index: number): void {
     this.openSemesterIndex.update(current => (current === index ? null : index));
   }
@@ -88,7 +114,8 @@ export class MatrizCurricularComponent implements OnInit {
     this.matrizService.addDisciplinaToMatriz(formData).subscribe({
       next: () => {
         this.closeOrganizarModal();
-        this.loadMatriz();
+        // Recarrega os dados (seja lista ou detalhe) baseado na rota atual
+        this.ngOnInit(); 
       },
       error: (err) => {
         console.error('Erro ao adicionar disciplina à matriz:', err);

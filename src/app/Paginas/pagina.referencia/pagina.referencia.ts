@@ -4,7 +4,7 @@ import { BotaoAdicionarComponent } from '../../Shared/Botão/botao.adicionar/bot
 import { PopUpAdicionarReferenciaComponent } from '../../Shared/Formulario/formulario.adicionar-referencia/formulario.adicionar-referencia';
 import { Referencia } from '../../Core/Model/referencia.model';
 import { ReferenciaService } from '../../Services/referenica.service';
-import { AuthService } from '../../Services/auth.service';
+import { AuthService } from '../../Services/auth.service'; 
 
 @Component({
   selector: 'app-referencias-bibliograficas',
@@ -15,20 +15,21 @@ import { AuthService } from '../../Services/auth.service';
 })
 export class ReferenciasBibliograficasComponent implements OnInit {
   private referenciaService = inject(ReferenciaService);
-  private authService = inject(AuthService);
+  private authService = inject(AuthService); 
 
   public referencias = signal<Referencia[]>([]);
   public expandedReferenciaId = signal<number | null>(null);
   public isModalVisible = signal(false);
   public selectedReferencia = signal<Referencia | null>(null);
   public isProfessor = this.authService.isProfessor;
+  public isAdmin = this.authService.isAdmin; // LINHA ADICIONADA
 
   ngOnInit(): void {
-    this.loadReferencias();
+    this.loadReferencias(); 
   }
 
   loadReferencias(): void {
-    this.referenciaService.getReferencias().subscribe(data => this.referencias.set(data));
+    this.referenciaService.getReferencias().subscribe(data => this.referencias.set(data)); 
   }
 
   toggleExpand(id: number): void {
@@ -37,7 +38,7 @@ export class ReferenciasBibliograficasComponent implements OnInit {
 
   openAddModal(): void {
     this.selectedReferencia.set(null);
-    this.isModalVisible.set(true);
+    this.isModalVisible.set(true); 
   }
   
   closeAddModal(): void {
@@ -46,12 +47,13 @@ export class ReferenciasBibliograficasComponent implements OnInit {
 
   handleEdit(referencia: Referencia): void {
     this.selectedReferencia.set(referencia);
-    this.isModalVisible.set(true);
+    this.isModalVisible.set(true); 
   }
 
   handleSaveReferencia(data: Partial<Referencia>): void {
     const operation = data.id
-      ? this.referenciaService.updateReferencia(data.id, data)
+      ?
+      this.referenciaService.updateReferencia(data.id, data)
       : this.referenciaService.addReferencia(data);
 
     operation.subscribe({

@@ -1,8 +1,19 @@
 <div class="modal-backdrop" (click)="onClose()">
   <div class="modal-content" (click)="$event.stopPropagation()">
-    <h2>{{ referenciaToEdit ? 'Editar Referência' : 'Adicionar Nova Referência' }}</h2>
+    <h2>{{ referenciaToEdit ?
+ 'Editar Referência' : 'Adicionar Nova Referência' }}</h2>
     <form [formGroup]="form" class="form-layout">
       
+      <div class="form-field full-width">
+        <label>Disciplina (Vincular ao Programa da Disciplina)</label>
+        <select formControlName="programa_id">
+          <option [ngValue]="null" disabled>Selecione uma disciplina...</option>
+          @for(d of disciplinas(); track d.id_disciplina) {
+            <option [ngValue]="d.programa_id">{{ d.descricao }} ({{ d.sigla }})</option>
+          }
+        </select>
+      </div>
+
       <div class="form-row">
         <div class="form-field">
           <label>Título</label>
@@ -11,7 +22,8 @@
         <div class="form-field">
           <label>Autor</label>
           <input formControlName="autor">
-        </div>
+       
+         </div>
       </div>
 
       <div class="form-row">
@@ -24,7 +36,8 @@
           <input formControlName="editora">
         </div>
       </div>
-      
+    
+   
        <div class="form-row">
         <div class="form-field">
           <label>Ano</label>
@@ -36,7 +49,8 @@
         </div>
       </div>
 
-      <div class="form-row">
+      <div 
+ class="form-row">
         <div class="form-field">
           <label>Tipo</label>
           <select formControlName="tipo">
@@ -46,7 +60,8 @@
         </div>
         <div class="form-field">
           <label>Categoria</label>
-          <select formControlName="categoria">
+       
+           <select formControlName="categoria">
             <option value="BASICA">Básica</option>
             <option value="COMPLEMENTAR">Complementar</option>
           </select>
@@ -58,14 +73,16 @@
         <input formControlName="isbn">
       </div>
       
-      <div class="form-field full-width">
+   
+       <div class="form-field full-width">
         <label>Url (Opcional)</label>
         <input formControlName="url">
       </div>
       
       <div class="modal-actions">
         <button type="button" class="save-button" (click)="onSave()" [disabled]="form.invalid">
-          {{ referenciaToEdit ? 'Salvar Alterações' : '+ Adicionar Referência' }}
+          {{ referenciaToEdit ?
+ 'Salvar Alterações' : '+ Adicionar Referência' }}
         </button>
       </div>
     </form>

@@ -115,3 +115,92 @@
   color: #333;
   font-size: 1.5rem;
 }
+
+/* --- NOVOS ESTILOS PARA A VISUALIZAÇÃO EM LISTA --- */
+
+.list-container-matrizes {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.list-header-matrizes {
+  display: grid;
+  /* Ajuste as colunas conforme os campos do MatrizCurricularSummary */
+  grid-template-columns: 2fr 2fr 1fr 1fr auto; /* auto para a seta */
+  gap: 16px;
+  padding: 0 16px 10px 16px;
+  color: #888; /* Cor cinza para cabeçalho */
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  border-bottom: 1px solid #eee; /* Linha separadora */
+  margin-bottom: 10px;
+}
+
+.list-body-matrizes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Espaço entre as linhas da lista */
+}
+
+/* Estilo para a tag <a> que envolve cada linha */
+.matriz-row-link {
+  display: grid;
+  /* Mesmas colunas do cabeçalho */
+  grid-template-columns: 2fr 2fr 1fr 1fr auto; 
+  gap: 16px;
+  align-items: center;
+  background-color: #f58220; /* Cor laranja principal */
+  color: white; /* Texto branco */
+  padding: 18px 16px; /* Espaçamento interno */
+  border-radius: 8px; /* Cantos arredondados */
+  text-decoration: none; /* Remove sublinhado do link */
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, transform 0.1s ease;
+  font-weight: 500;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Sombra suave */
+}
+
+.matriz-row-link:hover {
+  background-color: #e67e22; /* Laranja mais escuro ao passar o mouse */
+  transform: translateY(-2px); /* Efeito de levantar */
+}
+
+/* Garante que o texto dentro da linha não quebre ou transborde feio */
+.matriz-row-link span {
+  white-space: nowrap; /* Impede quebra de linha */
+  overflow: hidden; /* Esconde texto que transborda */
+  text-overflow: ellipsis; /* Adiciona "..." ao texto cortado */
+}
+
+
+.arrow-cell {
+  font-weight: bold;
+  text-align: right; /* Alinha a seta '>' à direita */
+  font-size: 1.2rem;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 30px;
+  color: #777; /* Cor cinza para mensagem vazia */
+}
+
+/* --- ESTILOS ADICIONAIS PARA A VIEW DE DETALHE (MELHORIA) --- */
+
+/* Cabeçalho para a lista de disciplinas dentro do acordeão */
+.discipline-header-row {
+  display: grid;
+  grid-template-columns: 3fr 0.5fr 0.5fr 1fr 1fr; /* Colunas iguais às das disciplinas */
+  gap: 10px;
+  align-items: center;
+  color: #777; /* Cor cinza */
+  font-size: 0.8rem; /* Fonte menor */
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-weight: 600; /* Negrito */
+  text-transform: uppercase; /* Maiúsculas */
+  margin-bottom: 8px; /* Espaço abaixo do cabeçalho */
+}

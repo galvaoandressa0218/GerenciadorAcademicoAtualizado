@@ -1,10 +1,38 @@
 <div class="main-container">
-  @if (matriz(); as m) {
+
+  @if (isListView()) {
+    <header class="content-header">
+      <div class="info">
+        <h1>Matrizes Curriculares Cadastradas</h1>
+      </div>
+      </header>
+    <div class="list-container-matrizes"> <div class="list-header-matrizes">
+        <span>Nome da Matriz</span>
+        <span>Habilitação</span>
+        <span>Campus</span>
+        <span>Turno</span>
+        <span></span> </div>
+      <div class="list-body-matrizes">
+        @for (item of matrizesList(); track item.id) {
+          <a [routerLink]="['/app/matriz-curricular', item.id]" class="matriz-row-link">
+             <span>{{ item.nomeMatriz }}</span>
+             <span>{{ item.habilitacao }}</span>
+             <span>{{ item.campus }}</span>
+             <span>{{ item.turno }}</span>
+             <span class="arrow-cell">></span> </a>
+        } @empty {
+          <p class="empty-message">Nenhuma matriz curricular encontrada.</p>
+        }
+      </div>
+    </div>
+  }
+
+  @else if (matriz(); as m) {
     <main class="content-area">
       <header class="content-header">
         <div class="info">
-          <h1>{{ m.nomeCurso || 'Engenharia de software' }}</h1>
-          <p>Habilitação: {{ m.habilitacao }}</p>
+          <h1>{{ m.nomeCurso || 'Curso não informado' }}</h1> 
+          <p>Matriz: {{ m.nomeMatriz }}</p> <p>Habilitação: {{ m.habilitacao }}</p>
           <p>Campus: {{ m.campus }} | Turno: {{ m.turno }}</p>
         </div>
         <button class="btn-organizar" (click)="openOrganizarModal()">Organizar Matrizes</button>
@@ -22,25 +50,27 @@
 
             @if(openSemesterIndex() === i) {
               <div class="accordion-content">
-                @for(d of semestre.disciplinas; track d.id) {
-                  <div class="discipline-row">
-                    <span class="discipline-name">{{ d.nome }} ({{ d.codigo }})</span>
-                    <span>Bes</span>
-                    <span>{{ d.cargaHoraria }}h</span>
-                    <span>{{ d.tipo }}</span>
-                    <span>{{ d.classificacao }}</span>
-                  </div>
-                } @empty {
-                  <p class="empty-disciplines">Nenhuma disciplina associada a este semestre.</p>
-                }
+                 <div class="discipline-header-row"> 
+                    <span class="discipline-name">Nome (Código)</span>
+                    <span>Pré-Req?</span> <span>CH</span>
+                    <span>Tipo</span>
+                    <span>Classificação</span>
+                 </div>
+                 @for(d of semestre.disciplinas; track d.id) {
+                   <div class="discipline-row">
+                      <span class="discipline-name">{{ d.nome }} ({{ d.codigo }})</span>
+                      <span>-</span> <span>{{ d.cargaHoraria }}h</span>
+                      <span>{{ d.tipo }}</span>
+                      <span>{{ d.classificacao }}</span>
+                   </div>
+                 } @empty {
+                   <p class="empty-disciplines">Nenhuma disciplina associada a este semestre.</p>
+                 }
               </div>
             }
           </div>
         }
-         <div class="accordion-item">
-            <app-barra-clique [title]="'Opcionais / Eletivas'" [showArrow]="true"></app-barra-clique>
         </div>
-      </div>
       
       <div class="complementary-hours">
         <div class="comp-header">
@@ -50,9 +80,16 @@
         <input type="text" [value]="m.horasComplementares" readonly>
       </div>
     </main>
-  } @else {
-     <p>Carregando matriz curricular...</p>
+  } 
+  @else if (isLoading()) {
+     <p>Carregando...</p> 
+  } @else if (error()) {
+     <p style="color: red;">{{ error() }}</p> 
+  } 
+  @else {
+     <p>Nenhuma matriz para exibir.</p> 
   }
+
 </div>
 
 @if(isOrganizarModalVisible()) {

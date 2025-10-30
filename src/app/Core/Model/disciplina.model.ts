@@ -1,18 +1,20 @@
+// src/app/Core/Model/disciplina.model.ts
+
 export interface Disciplina {
-  id: number;
-  nome: string;
-  codigo: string;
-  curso: string;
-  cargaHoraria: number;
+  // Propriedades do DTO do Backend
+  id_disciplina: number;
+  sigla: string;
+  descricao: string;
+  carga_horaria: number;
   tipo: string;
   classificacao: string;
-  descricao: string;
-  ementa: string;
-  ativo?: boolean;
-  expanded?: boolean;
+  ativo: boolean;
+  programa_id: number;
+  matrizesCurriculares_ids?: number[];
 
-  objetivos?: string[] | string;
-  conteudo?: string[] | string;
-  metodologia?: string[] | string;
-  avaliacao?: string[] | string;
+  // Campo 'curso' que o serviço adiciona
+  curso?: string; 
+
+  // Campos de UI
+  expanded?: boolean;
 }

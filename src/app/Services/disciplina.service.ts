@@ -1,3 +1,5 @@
+// src/app/Services/disciplina.service.ts
+
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
@@ -9,33 +11,31 @@ import { Disciplina } from '../Core/Model/disciplina.model';
 })
 export class DisciplinaService {
   private http = inject(HttpClient);
-  private apiUrl = `${environment.apiUrl}/disciplina`;
+  private apiUrl = `${environment.apiUrl}/disciplina`; 
 
   getDisciplinas(): Observable<Disciplina[]> {
     return this.http.get<any[]>(this.apiUrl).pipe(
       map(disciplinasDoBackend =>
         disciplinasDoBackend.map(d => ({
-          id: d.id,
-          nome: d.nome || d.descricao,
-          codigo: d.codigo || d.sigla,
-          curso: d.curso || 'Não informado',
-          cargaHoraria: d.cargaHoraria,
+          id_disciplina: d.id_disciplina,
+          sigla: d.sigla,
+          descricao: d.descricao,
+          carga_horaria: d.carga_horaria,
           tipo: d.tipo,
           classificacao: d.classificacao,
-          descricao: d.descricao || '',
-          ativo: d.ativo ?? true,
-          objetivos: d.objetivos || [],
-          conteudo: d.conteudo || [],
-          metodologia: d.metodologia || [],
-          avaliacao: d.avaliacao || [], 
+          ativo: d.ativo,
+          programa_id: d.programa_id,
+          curso: 'Não informado', // O DTO do backend não fornece esta informação
           expanded: false
+  
         }) as Disciplina)
       )
     );
   }
 
   getDisciplinaById(id: number): Observable<Disciplina> {
-    return this.http.get<Disciplina>(`${this.apiUrl}/${id}`);
+    // NOTA: Este endpoint SÓ retorna dados da Disciplina, não do Programa.
+    return this.http.get<Disciplina>(`${this.apiUrl}/${id}`); 
   }
 
   criarDisciplina(disciplina: Partial<Disciplina>): Observable<Disciplina> {

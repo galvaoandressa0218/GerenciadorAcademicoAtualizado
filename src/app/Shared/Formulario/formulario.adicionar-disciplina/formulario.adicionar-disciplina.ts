@@ -1,54 +1,54 @@
-import { Component, EventEmitter, Output, inject, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Output, inject, Input, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Disciplina } from '../../../Core/Model/disciplina.model';
 
 @Component({
-  selector: 'app-formulario-adicionar-disciplina',
+  selector: 'app-pop-up-adicionar-materia', // Mantendo o seletor antigo por enquanto, pode ser alterado depois se quiser
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './formulario.adicionar-disciplina.html', 
-  styleUrls: ['./formulario.adicionar-disciplina.css']
+  styleUrls: ['./formulario.adicionar-disciplina.css'] 
 })
-// VVV CLASSE RENOMEADA AQUI VVV
-export class FormularioAdicionarDisciplinaComponent implements OnInit {
+// RENOMEADO AQUI
+export class FormularioAdicionarDisciplinaComponent implements OnInit { 
   @Input() disciplinaToEdit?: Disciplina | null;
   @Output() close = new EventEmitter<void>();
   @Output() save = new EventEmitter<Partial<Disciplina>>();
 
   private fb = inject(FormBuilder);
-
-  public disciplinaForm: FormGroup;
-  public tiposDisciplina = ['PRESENCIAL', 'EAD'];
-  public classificacoesDisciplina = ['TEORICA', 'PRATICA', 'ESTAGIO'];
+  public disciplinaForm!: FormGroup; 
 
   constructor() {
     this.disciplinaForm = this.fb.group({
-      id: [null],
-      descricao: ['', Validators.required],
+      id_disciplina: [null],
+      descricao: ['', Validators.required], 
       sigla: ['', Validators.required],
-      cargaHoraria: [60, [Validators.required, Validators.min(1)]],
-      tipo: [this.tiposDisciplina[0], Validators.required],
-      classificacao: [this.classificacoesDisciplina[0], Validators.required],
+      carga_horaria: [null, [Validators.required, Validators.min(1)]],
+      tipo: ['PRESENCIAL', Validators.required],
+      classificacao: ['TEORICA', Validators.required],
+      ativo: [true],
+      programa_id: [null] 
     });
   }
 
   ngOnInit(): void {
     if (this.disciplinaToEdit) {
-      this.disciplinaForm.patchValue({
-        id: this.disciplinaToEdit.id,
-        descricao: this.disciplinaToEdit.descricao || this.disciplinaToEdit.nome, 
-        sigla: this.disciplinaToEdit.codigo,
-        cargaHoraria: this.disciplinaToEdit.cargaHoraria,
-        tipo: this.disciplinaToEdit.tipo,
-        classificacao: this.disciplinaToEdit.classificacao
-      });
+       const initialData = {
+         ...this.disciplinaToEdit,
+         descricao: this.disciplinaToEdit.descricao || '', 
+         sigla: this.disciplinaToEdit.sigla || '', 
+       };
+      this.disciplinaForm.patchValue(initialData);
     }
   }
 
   onSave(): void {
     if (this.disciplinaForm.valid) {
       this.save.emit(this.disciplinaForm.value);
+    } else {
+      this.disciplinaForm.markAllAsTouched();
+      console.error("Formulário inválido", this.disciplinaForm.errors);
     }
   }
 

@@ -11,11 +11,11 @@
     </div>
 
     <div class="list-body">
-      @for(materia of materias(); track materia.id) {
+      @for(materia of materias(); track materia.id_disciplina) {
         <div class="materia-row" (click)="navigateToDetail(materia)">
-          <span>{{ materia.nome }} ({{ materia.codigo }})</span>
+          <span>{{ materia.descricao }} ({{ materia.sigla }})</span>
           <span>{{ materia.curso || 'N/D' }}</span>
-          <span>{{ materia.cargaHoraria }}h</span>
+          <span>{{ materia.carga_horaria }}h</span>
           <span>{{ materia.tipo }}</span>
           <span>{{ materia.classificacao }}</span>
           <div class="arrow-cell">></div>
@@ -28,16 +28,16 @@
 
   <footer class="footer-actions" *ngIf="isAdmin">
     <app-botao-adicionar
-      [textoBotao]="'+ Adicionar Disciplina'"
+       [textoBotao]="'+ Adicionar Disciplina'"
       (clickEvent)="openAddModal()"
     ></app-botao-adicionar>
   </footer>
 </div>
 
 @if (isModalVisible()) {
-  <app-botao-adicionar
+  <app-pop-up-adicionar-materia
     [disciplinaToEdit]="selectedMateria()"
     (close)="handleCloseModal()"
     (save)="handleSaveNewDiscipline($event)"
-  ></app-botao-adicionar>
+  ></app-pop-up-adicionar-materia>
 }
