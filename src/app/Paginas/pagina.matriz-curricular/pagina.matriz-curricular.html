@@ -5,21 +5,30 @@
       <div class="info">
         <h1>Matrizes Curriculares Cadastradas</h1>
       </div>
-      </header>
-    <div class="list-container-matrizes"> <div class="list-header-matrizes">
+      <app-botao-adicionar
+        [textoBotao]="'+ Adicionar Matriz'"
+        (clickEvent)="openAddModal()">
+      </app-botao-adicionar>
+    </header>
+    
+    <div class="list-container-matrizes"> 
+      <div class="list-header-matrizes">
         <span>Nome da Matriz</span>
         <span>Habilitação</span>
         <span>Campus</span>
         <span>Turno</span>
-        <span></span> </div>
-      <div class="list-body-matrizes">
+        <span></span> 
+      </div>
+      
+       <div class="list-body-matrizes">
         @for (item of matrizesList(); track item.id) {
           <a [routerLink]="['/app/matriz-curricular', item.id]" class="matriz-row-link">
              <span>{{ item.nomeMatriz }}</span>
              <span>{{ item.habilitacao }}</span>
              <span>{{ item.campus }}</span>
              <span>{{ item.turno }}</span>
-             <span class="arrow-cell">></span> </a>
+            
+           <span class="arrow-cell">></span> </a>
         } @empty {
           <p class="empty-message">Nenhuma matriz curricular encontrada.</p>
         }
@@ -43,6 +52,7 @@
           <div class="accordion-item">
             <app-barra-clique
               [title]="semestre.semestre + 'º Semestre'"
+        
               [showArrow]="true"
               [estaAberta]="openSemesterIndex() === i"
               (barClicked)="toggleSemester(i)">
@@ -51,21 +61,25 @@
             @if(openSemesterIndex() === i) {
               <div class="accordion-content">
                  <div class="discipline-header-row"> 
+   
                     <span class="discipline-name">Nome (Código)</span>
                     <span>Pré-Req?</span> <span>CH</span>
                     <span>Tipo</span>
                     <span>Classificação</span>
                  </div>
-                 @for(d of semestre.disciplinas; track d.id) {
+   
+                  @for(d of semestre.disciplinas; track d.id) {
                    <div class="discipline-row">
                       <span class="discipline-name">{{ d.nome }} ({{ d.codigo }})</span>
                       <span>-</span> <span>{{ d.cargaHoraria }}h</span>
                       <span>{{ d.tipo }}</span>
+ 
                       <span>{{ d.classificacao }}</span>
                    </div>
                  } @empty {
                    <p class="empty-disciplines">Nenhuma disciplina associada a este semestre.</p>
-                 }
+              
+                   }
               </div>
             }
           </div>
@@ -76,6 +90,7 @@
         <div class="comp-header">
           <label>componentes complementares</label>
           <span>CH</span>
+  
         </div>
         <input type="text" [value]="m.horasComplementares" readonly>
       </div>
@@ -98,4 +113,11 @@
     (close)="closeOrganizarModal()"
     (save)="handleSaveOrganizar($event)">
   </app-botao-organizar>
+}
+
+@if(isAddModalVisible()) {
+  <app-formulario-adicionar-matriz
+    (close)="closeAddModal()"
+    (save)="handleSaveMatriz($event)">
+  </app-formulario-adicionar-matriz>
 }

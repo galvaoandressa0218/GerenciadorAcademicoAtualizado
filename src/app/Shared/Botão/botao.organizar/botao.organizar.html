@@ -6,8 +6,8 @@
         <label for="disciplina">Disciplina *</label>
         <select id="disciplina" formControlName="idDisciplina">
           <option [ngValue]="null" disabled>Selecione uma disciplina</option>
-          @for(d of disciplinas(); track d.id_disciplina) {
-            <option [ngValue]="d.id_disciplina">{{ d.descricao }} ({{ d.sigla }})</option>
+          @for(d of disciplinas(); track d.id) {
+            <option [ngValue]="d.id">{{ d.nome }} ({{ d.codigo }})</option>
           }
         </select>
       </div>
@@ -20,10 +20,9 @@
       <div class="form-field">
          <label for="preRequisito">Pré-requisito (Opcional)</label>
          <select id="preRequisito" formControlName="idPreRequisito">
-       
-           <option [ngValue]="null">Nenhum pré-requisito</option>
-           @for(d of disciplinas(); track d.id_disciplina) {
-            <option [ngValue]="d.id_disciplina">{{ d.descricao }} ({{ d.sigla }})</option>
+          <option [ngValue]="null">Nenhum pré-requisito</option>
+          @for(d of disciplinas(); track d.id) {
+            <option [ngValue]="d.id">{{ d.nome }} ({{ d.codigo }})</option>
           }
         </select>
       </div>

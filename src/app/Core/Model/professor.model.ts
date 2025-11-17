@@ -1,11 +1,9 @@
-import { MatrizCurricular } from "./matriz.model";
-
 export interface Professor {
   id: number;
-  nome_completo: string; 
-  numero_registro: number | null; 
-  escola_vinculada: string;
+  nomeCompleto: string; 
+  numeroRegistro: number; 
+  escolaVinculada: string;
+  dataCadastro: string; 
   ativo: boolean;
-  
   programa_ids?: number[];
 }

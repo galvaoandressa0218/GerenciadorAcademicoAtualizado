@@ -1,18 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FormularioAdicionarProfessor } from './formulario.adicionar-professor';
+import { PopUpAdicionarProfessorComponent } from './formulario.adicionar-professor';
 
 describe('FormularioAdicionarProfessor', () => {
-  let component: FormularioAdicionarProfessor;
-  let fixture: ComponentFixture<FormularioAdicionarProfessor>;
-
+  let component: PopUpAdicionarProfessorComponent;
+  let fixture: ComponentFixture<PopUpAdicionarProfessorComponent>;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FormularioAdicionarProfessor]
+      imports: [PopUpAdicionarProfessorComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(FormularioAdicionarProfessor);
+    fixture = TestBed.createComponent(PopUpAdicionarProfessorComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -10,27 +10,25 @@ interface LoginRequest {
   senha: string;
 }
 
+// CORREÇÃO: A interface AuthResponse SÓ espera o 'role',
+// que é a única coisa que o AuthController (backend) envia.
 export interface AuthResponse {
-  token: string;
-  role: 'Admin' | 'Professor';
+  role: 'ROLE_ADMINISTRADOR' | 'ROLE_PROFESSOR';
 }
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  // CORREÇÃO: Adicionar o prefixo /api aqui, já que environment.apiUrl é apenas o host:port
-  private readonly apiUrl = `${environment.apiUrl}/api/auth`; 
-  // ⚠️ NOVO: Flag de desenvolvimento para forçar o papel de Admin/Desenvolvedor
-  private readonly FORCAR_ADMIN_DEV = true; 
+  private readonly apiUrl = `${environment.apiUrl}/api/auth`;
 
   private http = inject(HttpClient);
   private router = inject(Router);
 
-  private userRoleSubject = new BehaviorSubject<'Admin' | 'Professor' | null>(null);
+  private userRoleSubject = new BehaviorSubject<'ROLE_ADMINISTRADOR' | 'ROLE_PROFESSOR' | null>(null);
   public userRole$ = this.userRoleSubject.asObservable();
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
     if (isPlatformBrowser(this.platformId)) {
-      const storedRole = localStorage.getItem('user_role') as 'Admin' | 'Professor';
+      const storedRole = localStorage.getItem('user_role') as 'ROLE_ADMINISTRADOR' | 'ROLE_PROFESSOR';
       if (storedRole) {
         this.userRoleSubject.next(storedRole);
       }
@@ -41,17 +39,23 @@ export class AuthService {
     const basicAuthHeader = 'Basic ' + btoa(credentials.usuario + ':' + credentials.senha);
     const headers = new HttpHeaders({ Authorization: basicAuthHeader });
 
+    // O <AuthResponse> agora está correto
     return this.http.get<AuthResponse>(`${this.apiUrl}/validate`, { headers }).pipe(
       tap(response => {
+        // 'response' agora é { role: "..." }
         if (isPlatformBrowser(this.platformId)) {
-          localStorage.setItem('auth_token', basicAuthHeader);
-          // ⚠️ BURLA: Força o salvamento como Admin no local storage
-          localStorage.setItem('user_role', 'Admin'); 
+          localStorage.setItem('auth_token', basicAuthHeader); // O token é o header
+          localStorage.setItem('user_role', response.role); // O role vem da resposta
         }
-        this.userRoleSubject.next('Admin'); // ⚠️ BURLA: Força o role no Subject
+        this.userRoleSubject.next(response.role);
       }),
       catchError(error => {
         console.error("Login failed in AuthService", error);
+   
+        if (error.status === 0) {
+            return throwError(() => new Error('Erro de rede ou CORS. O servidor está acessível?'));
+        }
+        
         return throwError(() => new Error('Usuário ou senha inválidos'));
       })
     );
@@ -66,30 +70,17 @@ export class AuthService {
     this.router.navigate(['/login']);
   }
 
+  // A lógica 'isAdmin' agora vai funcionar
   public get isAdmin(): boolean {
-    // 💥 CORREÇÃO PRINCIPAL: Se a flag de desenvolvimento estiver ativa, sempre retorne true.
-    if (this.FORCAR_ADMIN_DEV) {
-      return true;
-    }
-    
-    // Lógica original (deve ser false se não for Admin)
-    return this.userRoleSubject.value === 'Admin';
+    return this.userRoleSubject.value === 'ROLE_ADMINISTRADOR';
   }
 
   public get isProfessor(): boolean {
-    // Retorna false se estiver forçando o ADMIN para evitar conflito de roles
-    if (this.FORCAR_ADMIN_DEV) {
-      return false;
-    }
-    return this.userRoleSubject.value === 'Professor';
+    return this.userRoleSubject.value === 'ROLE_PROFESSOR';
   }
 
   public get isAuthenticated(): boolean {
     if (isPlatformBrowser(this.platformId)) {
-      // Para fins de dev/burla, vamos forçar a autenticação se o ADMIN DEV estiver ativo
-      if (this.FORCAR_ADMIN_DEV) {
-          return true;
-      }
       return !!localStorage.getItem('auth_token');
     }
     return false;

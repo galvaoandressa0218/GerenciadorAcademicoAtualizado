@@ -11,22 +11,23 @@
           <th class="col-tipo">Tipo</th>
           <th class="col-class">Classificação</th>
           <th class="col-action"></th>
-      
        </tr>
       </thead>
       <tbody>
         @for (disc of disciplines(); track disc.id_disciplina) {
           <tr class="discipline-row" (click)="toggleExpand(disc)">
             <td>
-              <div class="nome-principal">{{ disc.descricao }} ({{ disc.sigla }})</div>
+              <div class="nome-principal">{{ disc.nome }} ({{ disc.sigla }})</div>
             </td>
-            <td>{{ disc.curso }}</td>
-            <td>{{ disc.carga_horaria }}h</td>
+           
+           <td>{{ disc.curso }}</td>
+            <td>{{ disc.cargaHoraria }}h</td>
             <td>{{ disc.tipo }}</td>
             <td>{{ disc.classificacao }}</td>
             <td>
               <svg class="expand-icon" [class.rotated]="disc.expanded" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 
+ 1.41-1.41z"/>
              </svg>
             </td>
           </tr>
@@ -35,7 +36,9 @@
               <td colspan="6">
                 <div class="description-content">
                   <p>{{ disc.descricao }}</p>
+                  
                   <div class="actions-expanded" *ngIf="isAdmin">
+                    <button class="btn-action btn-edit" (click)="handleEdit(disc); $event.stopPropagation()">Editar</button>
                     <button class="btn-action btn-delete" (click)="handleDelete(disc.id_disciplina); $event.stopPropagation()">Excluir</button>
                   </div>
                 </div>
@@ -50,3 +53,19 @@
       </tbody>
     </table>
   </div>
+
+  <footer class="footer-actions" *ngIf="isAdmin">
+    <app-botao-adicionar 
+        [textoBotao]="'+ Adicionar Disciplina'" 
+        (clickEvent)="openModalToAdd()">
+    </app-botao-adicionar>
+  </footer>
+</div>
+
+@if (isModalVisible()) {
+  <app-formulario-adicionar-disciplina
+    [disciplinaToEdit]="selectedDisciplina()"
+    (close)="handleCloseModal()"
+    (save)="handleSaveDiscipline($event)">
+  </app-formulario-adicionar-disciplina>
+}

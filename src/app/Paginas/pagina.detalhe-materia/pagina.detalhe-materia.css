@@ -57,6 +57,14 @@
   line-height: 1.7;
 }
 
+/* NOVO ESTILO: Para o texto (Ementa, Objetivos) */
+.program-text {
+  white-space: pre-wrap; /* Respeita quebras de linha e espaços */
+  font-family: inherit;
+  margin: 0;
+}
+
+
 .secao-body p,
 .secao-body ul {
   margin: 0;
@@ -69,10 +77,13 @@
 .actions {
   display: flex;
   justify-content: flex-end;
+  gap: 10px; /* Espaço entre os botões */
   margin-top: 2rem;
 }
 
-.btn-adicionar {
+/* Estilo base para botões de ação */
+.btn-adicionar,
+.btn-action {
   padding: 0.8rem 1.5rem;
   font-size: 1rem;
   font-weight: 500;
@@ -85,9 +96,19 @@
   transition: background-color 0.2s ease;
 }
 
-.btn-adicionar:hover {
+.btn-adicionar:hover,
+.btn-action:hover {
   background-color: #e67e22;
 }
+
+/* NOVO ESTILO: Botão de inativar */
+.btn-action.inativo {
+  background-color: #e74c3c; /* Vermelho para perigo/inativo */
+}
+.btn-action.inativo:hover {
+  background-color: #c0392b;
+}
+
 
 .modal-backdrop {
   position: fixed;

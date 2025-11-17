@@ -9,19 +9,31 @@ import { Professor } from '../Core/Model/professor.model';
 })
 export class ProfessorService {
   private http = inject(HttpClient);
-  private apiUrl = `${environment.apiUrl}/professor`; 
-  
+  private apiUrl = `${environment.apiUrl}/professor`;
+
   getProfessores(): Observable<Professor[]> {
-    // Retorna o objeto bruto da API (snake_case), que corresponde à interface Professor.
-    return this.http.get<Professor[]>(this.apiUrl); 
+    return this.http.get<any[]>(this.apiUrl).pipe(
+      map(professoresDoBackend => 
+        professoresDoBackend.map(p => ({
+          id: p.id,
+          nomeCompleto: p.nome_completo,
+          numeroRegistro: p.numero_registro,
+          escolaVinculada: p.escola_vinculada,
+          dataCadastro: p.dataCadastro,
+          ativo: p.ativo,
+          programa_ids: p.programa_ids,
+          email: p.email 
+        }) as Professor)
+      )
+    );
   }
 
   criarProfessor(professor: Partial<Professor>): Observable<Professor> {
-    return this.http.post<Professor>(this.apiUrl, professor); 
+    return this.http.post<Professor>(this.apiUrl, professor);
   }
 
   atualizarProfessor(id: number, professor: Partial<Professor>): Observable<Professor> {
-    return this.http.patch<Professor>(`${this.apiUrl}/${id}`, professor); 
+    return this.http.patch<Professor>(`${this.apiUrl}/${id}`, professor);
   }
 
   deletarProfessor(id: number): Observable<void> {

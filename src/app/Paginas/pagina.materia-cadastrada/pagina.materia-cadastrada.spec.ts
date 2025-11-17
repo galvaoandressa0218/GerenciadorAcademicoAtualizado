@@ -1,18 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PaginaMateriaCadastrada } from './pagina.materia-cadastrada';
-
+import { MateriasCadastradasComponent } from './pagina.materia-cadastrada';
 describe('PaginaMateriaCadastrada', () => {
-  let component: PaginaMateriaCadastrada;
-  let fixture: ComponentFixture<PaginaMateriaCadastrada>;
+  let component: MateriasCadastradasComponent;
+  let fixture: ComponentFixture<MateriasCadastradasComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PaginaMateriaCadastrada]
+      imports: [MateriasCadastradasComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PaginaMateriaCadastrada);
+    fixture = TestBed.createComponent(MateriasCadastradasComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

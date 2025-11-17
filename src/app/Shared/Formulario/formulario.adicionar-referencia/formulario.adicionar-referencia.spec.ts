@@ -1,18 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FormularioAdicionarReferencia } from './formulario.adicionar-referencia';
+import { PopUpAdicionarReferenciaComponent } from './formulario.adicionar-referencia';
 
 describe('FormularioAdicionarReferencia', () => {
-  let component: FormularioAdicionarReferencia;
-  let fixture: ComponentFixture<FormularioAdicionarReferencia>;
-
+  let component: PopUpAdicionarReferenciaComponent;
+  let fixture: ComponentFixture<PopUpAdicionarReferenciaComponent>;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FormularioAdicionarReferencia]
+      imports: [PopUpAdicionarReferenciaComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(FormularioAdicionarReferencia);
+    fixture = TestBed.createComponent(PopUpAdicionarReferenciaComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

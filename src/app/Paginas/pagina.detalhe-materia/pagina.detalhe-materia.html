@@ -1,91 +1,74 @@
 @if (disciplina()) {
   <div class="disciplina-container">
     <header class="page-header">
-      <h1>{{ disciplina()?.descricao }} ({{ disciplina()?.sigla }})</h1>
+      <h1>{{ disciplina()?.nome }} ({{ disciplina()?.codigo }})</h1>
     </header>
+
+    @if (refValidationStatus()) {
+        <div class="secao" style="margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; background-color: #f9f9f9;">
+            <p style="margin: 0; font-weight: 600; color: #d63333;">{{ refValidationStatus() }}</p>
+        </div>
+    }
 
     <div class="secao">
       <div class="secao-header">
         <h2>Ementa</h2>
-        @if(programa()) { <i class="fas fa-cog edit-icon" (click)="abrirModal('ementa', programa()?.ementa)" title="Editar Ementa"></i>
-        }
+        <i class="fas fa-cog edit-icon" (click)="abrirModal('ementa', programa()?.ementa || '')" title="Editar Ementa"></i>
       </div>
       <div class="secao-body">
-        <p>{{ programa()?.ementa || 'Nenhuma ementa cadastrada.' }}</p>
+        <p [innerHTML]="programa()?.ementa | nl2br" class="program-text">{{ !programa()?.ementa ? 'Nenhuma ementa cadastrada.' : '' }}</p>
       </div>
     </div>
 
     <div class="secao">
       <div class="secao-header">
         <h2>Objetivos</h2>
-         @if(programa()) { <i class="fas fa-cog edit-icon" (click)="abrirModal('objetivos', programa()?.objetivos)" title="Editar Objetivos"></i>
-         }
+        <i class="fas fa-cog edit-icon" (click)="abrirModal('objetivos', programa()?.objetivos || '')" title="Editar Objetivos"></i>
       </div>
       <div class="secao-body">
-        <ul>
-          @for(obj of (typeof programa()?.objetivos === 'string' ? programa()!.objetivos!.split('\n') : []); track $index) {
-            <li>{{ obj }}</li>
-          } @empty {
-            <li>Nenhum objetivo cadastrado.</li>
-          }
-        </ul>
+        <p [innerHTML]="programa()?.objetivos | nl2br" class="program-text">{{ !programa()?.objetivos ? 'Nenhum objetivo cadastrado.' : '' }}</p>
       </div>
     </div>
 
     <div class="secao">
       <div class="secao-header">
         <h2>Conteúdo programático</h2>
-         @if(programa()) { <i class="fas fa-cog edit-icon" (click)="abrirModal('conteudo_programatico', programa()?.conteudo_programatico)" title="Editar Conteúdo"></i>
-         }
+        <i class="fas fa-cog edit-icon" (click)="abrirModal('conteudo_programatico', programa()?.conteudo_programatico || '')" title="Editar Conteúdo"></i>
       </div>
-      <div class="secao-body">
-        <ul>
-          @for(item of (typeof programa()?.conteudo_programatico === 'string' ? programa()!.conteudo_programatico!.split('\n') : []); track $index) {
-            <li>{{ item }}</li>
-          } @empty {
-            <li>Nenhum conteúdo cadastrado.</li>
-          }
-        </ul>
+     <div class="secao-body">
+        <p [innerHTML]="programa()?.conteudo_programatico | nl2br" class="program-text">{{ !programa()?.conteudo_programatico ? 'Nenhum conteúdo cadastrado.' : '' }}</p>
       </div>
     </div>
 
-
-    <div class="secao">
+   
+  <div class="secao">
       <div class="secao-header">
-        <h2>metodologia</h2>
-         @if(programa()) { <i class="fas fa-cog edit-icon" (click)="abrirModal('metodologia', programa()?.metodologia)" title="Editar Metodologia"></i>
-         }
+        <h2>Metodologia</h2>
+        <i class="fas fa-cog edit-icon" (click)="abrirModal('metodologia', programa()?.metodologia || '')" title="Editar Metodologia"></i>
       </div>
       <div class="secao-body">
-         <ul>
-          @for(item of (typeof programa()?.metodologia === 'string' ? programa()!.metodologia!.split('\n') : []); track $index) {
-            <li>{{ item }}</li>
-          } @empty {
-            <li>Nenhuma metodologia cadastrada.</li>
-          }
-        </ul>
-      </div>
+         <p [innerHTML]="programa()?.metodologia | nl2br" class="program-text">{{ !programa()?.metodologia ? 'Nenhuma metodologia cadastrada.' : '' }}</p>
+       </div>
     </div>
 
      <div class="secao">
       <div class="secao-header">
         <h2>Sistema de Avaliação</h2>
-         @if(programa()) { <i class="fas fa-cog edit-icon" (click)="abrirModal('sistema_avaliacao', programa()?.sistema_avaliacao)" title="Editar Avaliação"></i>
-         }
+        <i class="fas fa-cog edit-icon" (click)="abrirModal('sistema_avaliacao', programa()?.sistema_avaliacao || '')" title="Editar Avaliação"></i>
       </div>
       <div class="secao-body">
-         <ul>
-          @for(item of (typeof programa()?.sistema_avaliacao === 'string' ? programa()!.sistema_avaliacao!.split('\n') : []); track $index) {
-            <li>{{ item }}</li>
-          } @empty {
-            <li>Nenhum sistema de avaliação cadastrado.</li>
-          }
-        </ul>
+         <p [innerHTML]="programa()?.sistema_avaliacao | nl2br" class="program-text">{{ !programa()?.sistema_avaliacao ? 'Nenhum sistema de avaliação cadastrado.' : '' }}</p>
       </div>
     </div>
 
     <div class="actions">
-      @if (!programa()) { <button class="btn-adicionar" (click)="adicionarPrograma()">Adicionar programa</button>
+      @if (programa()) {
+        <button class="btn-action" (click)="openDisciplinaEditModal()">Substituir Programa</button>
+        <button class="btn-action" [class.inativo]="!programa()?.ativo" (click)="toggleStatusPrograma()">
+          {{ programa()?.ativo ? 'Inativar Programa' : 'Ativar Programa' }}
+        </button>
+      } @else {
+        <button class="btn-adicionar" (click)="adicionarPrograma()">Adicionar Programa</button>
       }
     </div>
   </div>
@@ -98,24 +81,32 @@
   }
 }
 
-@if(isProgramaModalVisible()) {
+@if (isProgramaModalVisible()) {
   <app-formulario-adicionar-programa
-    [idDisciplina]="disciplina()!.id_disciplina"
+    [idDisciplina]="disciplina()?.id!"
     (close)="closeProgramaModal()"
     (save)="handleSavePrograma($event)"
   ></app-formulario-adicionar-programa>
 }
 
-@if(isModalVisible()) {
+@if (isDisciplinaModalVisible()) {
+  <app-formulario-adicionar-disciplina
+    [disciplinaToEdit]="disciplina()"
+    (close)="closeDisciplinaEditModal()"
+    (save)="handleSaveDisciplina($event)"
+  ></app-formulario-adicionar-disciplina>
+}
+
+@if (isModalVisible()) {
   <div class="modal-backdrop" (click)="fecharModal()">
     <div class="modal-content" (click)="$event.stopPropagation()">
       <h2>{{ modalTitle() }}</h2>
       <div class="input-area">
-          <textarea [(ngModel)]="modalContent" rows="10"></textarea>
+        <textarea [(ngModel)]="modalContent" name="modalContent"></textarea>
       </div>
       <div class="modal-actions">
-        <button class="btn-salvar" (click)="salvarAlteracoes()">Salvar</button>
         <button class="btn-cancelar" (click)="fecharModal()">Cancelar</button>
+        <button class="btn-salvar" (click)="salvarAlteracoes()">Salvar</button>
       </div>
     </div>
   </div>

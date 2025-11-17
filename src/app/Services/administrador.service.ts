@@ -14,8 +14,8 @@ export interface Administrador {
 })
 export class AdministradorService {
   private http = inject(HttpClient);
-  private apiUrl = `${environment.apiUrl}/administradores`;
-
+  private apiUrl = `${environment.apiUrl}/administrador`;
+  
   getAll(): Observable<Administrador[]> {
     return this.http.get<Administrador[]>(this.apiUrl);
   }

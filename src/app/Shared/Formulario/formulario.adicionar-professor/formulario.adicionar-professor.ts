@@ -19,27 +19,51 @@ export class PopUpAdicionarProfessorComponent implements OnInit {
   public professorForm: FormGroup;
 
   constructor() {
-    // CORREÇÃO: Removendo Validators.min(1) para simplificar e evitar conflitos.
-    // Confiamos que o Backend validará o tipo (long) e o valor.
+    // CORRIGIDO: FormGroup usa snake_case
     this.professorForm = this.fb.group({
       id: [null],
       nome_completo: ['', Validators.required],
+      email: [''], 
+      senha: [''], 
       escola_vinculada: ['', Validators.required],
-      numero_registro: [null, Validators.required], // Apenas Validators.required
+      numero_registro: ['', Validators.required],
       ativo: [true, Validators.required]
     });
   }
 
   ngOnInit(): void {
     if (this.professorToEdit) {
-      this.professorForm.patchValue(this.professorToEdit); 
+      // CORRIGIDO: Mapeia o modelo (camelCase) para o formulário (snake_case)
+      this.professorForm.patchValue({
+        id: this.professorToEdit.id,
+        nome_completo: this.professorToEdit.nomeCompleto,
+        email: (this.professorToEdit as any).email || '',
+        escola_vinculada: this.professorToEdit.escolaVinculada,
+        numero_registro: this.professorToEdit.numeroRegistro,
+        ativo: this.professorToEdit.ativo
+      });
+
+      this.professorForm.get('email')?.disable(); 
+      this.professorForm.get('senha')?.clearValidators();
+    } else {
+      this.professorForm.get('email')?.setValidators([Validators.required, Validators.email]);
+      this.professorForm.get('senha')?.setValidators([Validators.required]);
     }
+    this.professorForm.updateValueAndValidity();
   }
 
   onSave(): void {
     if (this.professorForm.valid) {
-      // Emitir o valor com as chaves snake_case para o Service
+      const isEditing = !!this.professorToEdit;
+      if (isEditing) {
+        this.professorForm.get('email')?.enable();
+      }
+      
       this.save.emit(this.professorForm.value);
+      
+      if (isEditing) {
+        this.professorForm.get('email')?.disable();
+      }
     }
   }
 

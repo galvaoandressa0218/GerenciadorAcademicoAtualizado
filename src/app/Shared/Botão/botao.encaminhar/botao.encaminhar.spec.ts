@@ -1,18 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BotaoEncaminhar } from './botao.encaminhar';
+import { BotaoEncaminharComponent } from './botao.encaminhar';
 
 describe('BotaoEncaminhar', () => {
-  let component: BotaoEncaminhar;
-  let fixture: ComponentFixture<BotaoEncaminhar>;
-
+  let component: BotaoEncaminharComponent;
+  let fixture: ComponentFixture<BotaoEncaminharComponent>;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BotaoEncaminhar]
+      imports: [BotaoEncaminharComponent  ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(BotaoEncaminhar);
+    fixture = TestBed.createComponent(BotaoEncaminharComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -25,8 +25,12 @@ export class BarraLateralComponent {
     { icon: 'home', label: 'Página inicial', route: '/app/cursos' },
     { icon: 'people', label: 'Professores', route: '/app/professores' },
     { icon: 'menu_book', label: 'Disciplinas', route: '/app/disciplinas' },
-    { icon: 'calendar_today', label: 'Cronogramas', route: '/app/materias-cadastradas' },
+    { icon: 'calendar_today', label: 'Cronogramas', route: '/app/cronogramas' },
     { icon: 'grid_view', label: 'Matrizes Curriculares', route: '/app/matrizes-curriculares' },
     { icon: 'import_contacts', label: 'Referencias bibliograficas', route: '/app/referencias-bibliograficas' }
   ];
+
+  logout(): void {
+    this.authService.logout();
+  }
 }

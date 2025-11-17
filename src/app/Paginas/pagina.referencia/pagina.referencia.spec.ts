@@ -1,18 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PaginaReferencia } from './pagina.referencia';
+import { ReferenciasBibliograficasComponent } from './pagina.referencia';
 
 describe('PaginaReferencia', () => {
-  let component: PaginaReferencia;
-  let fixture: ComponentFixture<PaginaReferencia>;
-
+  let component: ReferenciasBibliograficasComponent;
+  let fixture: ComponentFixture<ReferenciasBibliograficasComponent>;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PaginaReferencia]
+      imports: [ReferenciasBibliograficasComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PaginaReferencia);
+    fixture = TestBed.createComponent(ReferenciasBibliograficasComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

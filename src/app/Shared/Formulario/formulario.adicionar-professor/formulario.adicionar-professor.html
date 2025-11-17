@@ -4,19 +4,31 @@
     <form [formGroup]="professorForm">
       <div class="form-field">
         <label for="nomeCompleto">Nome Completo</label>
-        <!-- Mantido nome_completo, que está correto no TS -->
         <input id="nomeCompleto" type="text" formControlName="nome_completo" placeholder="Nome do professor">
       </div>
 
       <div class="form-field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="email@exemplo.com">
+      </div>
+
+     
+       @if (!professorToEdit) {
+        <div class="form-field">
+          <label for="senha">Senha</label>
+          <input id="senha" type="password" formControlName="senha" placeholder="Senha de acesso">
+        </div>
+      }
+
+      <div class="form-field">
         <label for="escolaVinculada">Instituição</label>
-        <!-- Mantido escola_vinculada, que está correto no TS -->
         <input id="escolaVinculada" type="text" formControlName="escola_vinculada" placeholder="Ex: UCSAL, UFBA">
+    
       </div>
 
       <div class="form-field">
         <label for="numeroRegistro">Registro</label>
-        <input id="numeroRegistro" type="number" formControlName="numero_registro" placeholder="0000000">
+        <input id="numeroRegistro" type="text" formControlName="numero_registro" placeholder="0000000/UF">
       </div>
 
       <div class="form-field">
@@ -24,7 +36,8 @@
         <select id="status" formControlName="ativo">
           <option [value]="true">Ativo</option>
           <option [value]="false">Inativo</option>
-        </select>
+   
+         </select>
       </div>
 
       <div class="modal-actions">

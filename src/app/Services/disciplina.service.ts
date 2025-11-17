@@ -1,5 +1,3 @@
-// src/app/Services/disciplina.service.ts
-
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
@@ -11,31 +9,40 @@ import { Disciplina } from '../Core/Model/disciplina.model';
 })
 export class DisciplinaService {
   private http = inject(HttpClient);
-  private apiUrl = `${environment.apiUrl}/disciplina`; 
+  private apiUrl = `${environment.apiUrl}/disciplina`;
 
   getDisciplinas(): Observable<Disciplina[]> {
     return this.http.get<any[]>(this.apiUrl).pipe(
       map(disciplinasDoBackend =>
         disciplinasDoBackend.map(d => ({
-          id_disciplina: d.id_disciplina,
-          sigla: d.sigla,
-          descricao: d.descricao,
-          carga_horaria: d.carga_horaria,
+          // --- CORREÇÕES AQUI ---
+          id_disciplina: d.id_disciplina,  // Mapeia a PK correta
+          nome: d.nome,                  // Mapeia o campo 'nome'
+          codigo: d.sigla,               // Mapeia 'sigla' para 'codigo'
+          cargaHoraria: d.carga_horaria, // Mapeia 'carga_horaria' para 'cargaHoraria'
           tipo: d.tipo,
           classificacao: d.classificacao,
-          ativo: d.ativo,
+          descricao: d.descricao,
           programa_id: d.programa_id,
-          curso: 'Não informado', // O DTO do backend não fornece esta informação
-          expanded: false
-  
+          // --- FIM DAS CORREÇÕES ---
+          
+          // Campos duplicados/antigos no modelo do frontend
+          id: d.id_disciplina,
+          sigla: d.sigla,
+          curso: d.curso || 'Não informado',
+          ativo: d.ativo ?? true,
+          expanded: false,
+          objetivos: d.objetivos || [],
+          conteudo: d.conteudo || [],
+          metodologia: d.metodologia || [],
+          avaliacao: d.avaliacao || []
         }) as Disciplina)
       )
     );
   }
 
   getDisciplinaById(id: number): Observable<Disciplina> {
-    // NOTA: Este endpoint SÓ retorna dados da Disciplina, não do Programa.
-    return this.http.get<Disciplina>(`${this.apiUrl}/${id}`); 
+    return this.http.get<Disciplina>(`${this.apiUrl}/${id}`);
   }
 
   criarDisciplina(disciplina: Partial<Disciplina>): Observable<Disciplina> {

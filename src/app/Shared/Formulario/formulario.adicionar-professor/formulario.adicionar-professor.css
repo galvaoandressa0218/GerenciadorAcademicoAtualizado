@@ -39,7 +39,8 @@
   color: #f0f0f0;
 }
 
-.form-field input {
+.form-field input,
+.form-field select {
   background-color: #e0e0e0;
   border: 1px solid #ccc;
   border-radius: 6px;
@@ -75,25 +76,32 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
-.form-field {
+
+/* Estilos para a lista de Programas (Checkboxes) */
+.programas-list {
+  max-height: 150px;
+  overflow-y: auto;
+  background-color: #e0e0e0; /* Fundo igual aos inputs */
+  border: 1px solid #ccc; /* Borda igual aos inputs */
+  border-radius: 6px; /* Raio igual aos inputs */
+  padding: 0.8rem 1rem;
+  color: #333; /* Cor do texto dentro da lista */
+}
+
+.programa-item {
   display: flex;
-  flex-direction: column;
-  margin-bottom: 20px;
-}
-
-.form-field label {
+  align-items: center;
   margin-bottom: 8px;
-  font-size: 1rem;
-  font-weight: 500;
-  color: #f0f0f0;
 }
 
-.form-field input,
-.form-field select {
-  background-color: #e0e0e0;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  padding: 14px;
-  font-size: 1rem;
-  color: #333;
+.programa-item input {
+  margin-right: 10px;
+  width: auto; /* Reseta a largura do input */
+  /* Inputs de checkbox usam os padrões do navegador, o que é bom */
+}
+
+.programa-item label {
+  color: #333; /* Cor do texto dos labels */
+  font-weight: normal;
+  margin-bottom: 0; /* Reseta a margem */
 }

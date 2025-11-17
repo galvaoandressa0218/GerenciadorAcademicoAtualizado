@@ -1,18 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BarraPaginas } from './barra.paginas';
+import { BarraCliqueComponent } from './barra.paginas';
 
 describe('BarraPaginas', () => {
-  let component: BarraPaginas;
-  let fixture: ComponentFixture<BarraPaginas>;
-
+  let component: BarraCliqueComponent;
+  let fixture: ComponentFixture<BarraCliqueComponent>;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BarraPaginas]
+      imports: [BarraCliqueComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(BarraPaginas);
+    fixture = TestBed.createComponent(BarraCliqueComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

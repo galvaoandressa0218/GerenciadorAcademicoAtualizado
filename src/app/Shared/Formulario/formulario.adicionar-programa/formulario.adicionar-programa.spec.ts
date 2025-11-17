@@ -1,18 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FormularioAdicionarPrograma } from './formulario.adicionar-programa';
+import { FormularioAdicionarProgramaComponent } from './formulario.adicionar-programa';
 
 describe('FormularioAdicionarPrograma', () => {
-  let component: FormularioAdicionarPrograma;
-  let fixture: ComponentFixture<FormularioAdicionarPrograma>;
-
+  let component: FormularioAdicionarProgramaComponent;
+  let fixture: ComponentFixture<FormularioAdicionarProgramaComponent>;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FormularioAdicionarPrograma]
+      imports: [FormularioAdicionarProgramaComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(FormularioAdicionarPrograma);
+    fixture = TestBed.createComponent(FormularioAdicionarProgramaComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

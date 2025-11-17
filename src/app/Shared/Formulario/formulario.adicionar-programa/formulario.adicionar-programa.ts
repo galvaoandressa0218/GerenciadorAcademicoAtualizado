@@ -1,8 +1,9 @@
-import { Component, EventEmitter, Output, inject, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Output, inject, Input, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ProgramaService } from '../../../Services/programa.service';
-import { Programa } from '../../../Core/Model/programa.model';
+import { ProgramaService, Programa } from '../../../Services/programa.service';
+import { ProfessorService } from '../../../Services/professor.service';
+import { Professor } from '../../../Core/Model/professor.model';
 
 @Component({
   selector: 'app-formulario-adicionar-programa',
@@ -12,33 +13,39 @@ import { Programa } from '../../../Core/Model/programa.model';
   styleUrls: ['./formulario.adicionar-programa.css']
 })
 export class FormularioAdicionarProgramaComponent implements OnInit {
-  @Input() idDisciplina!: number;
+  @Input() idDisciplina!: number; // O ID da disciplina já é recebido aqui
   @Output() close = new EventEmitter<void>();
   @Output() save = new EventEmitter<Programa>();
 
   private fb = inject(FormBuilder);
+  private professorService = inject(ProfessorService); 
   public programaForm: FormGroup;
+  public listaProfessores = signal<Professor[]>([]); 
 
   constructor() {
     this.programaForm = this.fb.group({
-      idDisciplina: [null, Validators.required],
-      ementa: ['', Validators.required],
-      objetivos: ['', Validators.required],
-      conteudo_programatico: ['', Validators.required],
-      metodologia: ['', Validators.required],
-      sistema_avaliacao: ['', Validators.required],
-      ativo: [true]
+      // CORREÇÃO: idDisciplina foi removido daqui
+      ementa: [''], 
+      objetivos: [''], 
+      conteudo_programatico: [''], 
+      metodologia: [''], 
+      sistema_avaliacao: [''], 
+      ativo: [true],
+      professores_ids: [[]] 
     });
   }
 
   ngOnInit(): void {
-    if (this.idDisciplina) {
-      this.programaForm.patchValue({ idDisciplina: this.idDisciplina });
-    }
+    // O 'if' que definia o idDisciplina no form foi removido.
+    this.professorService.getProfessores().subscribe(data => {
+      this.listaProfessores.set(data);
+    });
   }
 
   onSave(): void {
     if (this.programaForm.valid) {
+      // Agora o 'value' não contém mais o idDisciplina,
+      // que é o formato que o DTO do backend espera.
       this.save.emit(this.programaForm.value);
     }
   }

@@ -25,40 +25,46 @@ export const routes: Routes = [
       },
       {
         path: 'disciplinas',
+        canActivate: [adminGuard], 
         loadComponent: () => import('./Paginas/pagina.disciplina/pagina.disciplina').then(m => m.DisciplinasComponent)
+  
       },
       {
-        path: 'materias-cadastradas', // Considerar remover se 'disciplinas' é a principal
+        path: 'materias-cadastradas',
+        canActivate: [adminGuard], 
         loadComponent: () => import('./Paginas/pagina.materia-cadastrada/pagina.materia-cadastrada').then(m => m.MateriasCadastradasComponent)
       },
       {
         path: 'materia/:id',
+        canActivate: [adminGuard], 
         loadComponent: () => import('./Paginas/pagina.detalhe-materia/pagina.detalhe-materia').then(m => m.DetalheMateriasComponent)
       },
       {
+        // CORREÇÃO AQUI
         path: 'cronogramas',
-        loadComponent: () => import('./Paginas/pagina.curso/pagina.curso').then(m => m.CursosComponent)
+        loadComponent: () => import('./Paginas/pagina.materia-cadastrada/pagina.materia-cadastrada').then(m => m.MateriasCadastradasComponent)
       },
       { 
-        // Rota para a LISTA (sem ID)
         path: 'matrizes-curriculares', 
+        canActivate: [adminGuard], 
         loadComponent: () => import('./Paginas/pagina.matriz-curricular/pagina.matriz-curricular')
                               .then(m => m.MatrizCurricularComponent)
       },
       {
-        // Rota para DETALHE por ID do CURSO
         path: 'matriz-curricular/curso/:id', 
+        canActivate: [adminGuard], 
         loadComponent: () => import('./Paginas/pagina.matriz-curricular/pagina.matriz-curricular')
                               .then(m => m.MatrizCurricularComponent) 
       },
        { 
-        // Rota para DETALHE por ID da MATRIZ (Adicionada)
         path: 'matriz-curricular/:id', 
+        canActivate: [adminGuard], 
         loadComponent: () => import('./Paginas/pagina.matriz-curricular/pagina.matriz-curricular')
                               .then(m => m.MatrizCurricularComponent)
       },
       {
         path: 'referencias-bibliograficas',
+        canActivate: [adminGuard], 
         loadComponent: () => import('./Paginas/pagina.referencia/pagina.referencia').then(m => m.ReferenciasBibliograficasComponent)
       }, 
     ]

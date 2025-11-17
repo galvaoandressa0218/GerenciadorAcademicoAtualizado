@@ -1,0 +1,57 @@
+<div class="modal-backdrop" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h2>Adicionar Nova Matriz Curricular</h2>
+    
+    <form [formGroup]="matrizForm" class="form-layout">
+      
+      <div class="form-field full-width">
+        <label>Nome da Matriz</label>
+        <input formControlName="nome_matriz" placeholder="Ex: Matriz 2025.1">
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label>Turno</label>
+          <input formControlName="turno">
+        </div>
+        <div class="form-field">
+          <label>Campus</label>
+          <input formControlName="campus">
+        </div>
+      </div>
+      
+      <div class="form-field full-width">
+        <label>Habilitação</label>
+        <input formControlName="habilitacao">
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label>Horas Complementares</label>
+          <input type="number" formControlName="horas_complementares">
+        </div>
+        <div class="form-field">
+          <label>Horas Obrigatórias</label>
+          <input type="number" formControlName="horas_obrigatorias">
+        </div>
+      </div>
+
+       <div class="form-row">
+        <div class="form-field">
+          <label>Horas Eletivas</label>
+          <input type="number" formControlName="horas_eletivas">
+        </div>
+        <div class="form-field">
+          <label>Horas TCC</label>
+          <input type="number" formControlName="horas_tcc">
+        </div>
+      </div>
+      
+      <div class="modal-actions">
+        <button type="button" class="save-button" (click)="onSave()" [disabled]="matrizForm.invalid">
+          + Adicionar Matriz
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

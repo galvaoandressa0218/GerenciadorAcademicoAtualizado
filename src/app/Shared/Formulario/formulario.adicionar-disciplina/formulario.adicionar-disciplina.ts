@@ -2,26 +2,30 @@ import { Component, EventEmitter, Output, inject, Input, OnInit, signal } from '
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Disciplina } from '../../../Core/Model/disciplina.model';
+import { ProgramaService, Programa } from '../../../Services/programa.service';
 
 @Component({
-  selector: 'app-pop-up-adicionar-materia', // Mantendo o seletor antigo por enquanto, pode ser alterado depois se quiser
+  selector: 'app-formulario-adicionar-disciplina', 
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './formulario.adicionar-disciplina.html', 
   styleUrls: ['./formulario.adicionar-disciplina.css'] 
 })
-// RENOMEADO AQUI
 export class FormularioAdicionarDisciplinaComponent implements OnInit { 
   @Input() disciplinaToEdit?: Disciplina | null;
   @Output() close = new EventEmitter<void>();
   @Output() save = new EventEmitter<Partial<Disciplina>>();
 
   private fb = inject(FormBuilder);
-  public disciplinaForm!: FormGroup; 
+  private programaService = inject(ProgramaService);
+  public disciplinaForm: FormGroup; // Declaração
+  public programas = signal<Programa[]>([]);
 
+  // CORREÇÃO: A inicialização DEVE estar no construtor.
   constructor() {
     this.disciplinaForm = this.fb.group({
       id_disciplina: [null],
+      nome: ['', Validators.required],
       descricao: ['', Validators.required], 
       sigla: ['', Validators.required],
       carga_horaria: [null, [Validators.required, Validators.min(1)]],
@@ -33,9 +37,13 @@ export class FormularioAdicionarDisciplinaComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    // ngOnInit é SÓ para carregar dados e preencher o formulário
+    this.programaService.getAll().subscribe(data => this.programas.set(data));
+
     if (this.disciplinaToEdit) {
        const initialData = {
          ...this.disciplinaToEdit,
+         nome: this.disciplinaToEdit.nome || '',
          descricao: this.disciplinaToEdit.descricao || '', 
          sigla: this.disciplinaToEdit.sigla || '', 
        };

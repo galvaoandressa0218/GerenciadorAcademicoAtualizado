@@ -3,12 +3,11 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Referencia } from '../Core/Model/referencia.model';
 import { environment } from '../environment';
-
 @Injectable({ providedIn: 'root' })
 export class ReferenciaService {
   private http = inject(HttpClient);
   private apiUrl = `${environment.apiUrl}/referencia_bibliografica`;
-
+  
   getReferencias(): Observable<Referencia[]> {
     return this.http.get<Referencia[]>(this.apiUrl);
   }

@@ -6,24 +6,39 @@
       
       <div class="form-row">
         <div class="form-field">
-          <label for="sigla">Código (Sigla)</label>
-          <input id="sigla" type="text" formControlName="sigla">
+          <label for="nome">Nome da Disciplina</label>
+          <input id="nome" type="text" formControlName="nome">
         </div>
         <div class="form-field">
-          <label for="carga_horaria">Carga Horária</label>
-          <input id="carga_horaria" type="number" formControlName="carga_horaria">
+          <label for="sigla">Código (Sigla)</label>
+          <input id="sigla" type="text" formControlName="sigla">
         </div>
       </div>
 
       <div class="form-field full-width"> 
         <label for="descricao">Descrição</label>
-        <textarea id="descricao" rows="4" formControlName="descricao"></textarea>
+        <textarea id="descricao" rows="3" formControlName="descricao"></textarea>
       </div>
+
+      <div class="form-field full-width">
+        <label for="programa_id">Programa (Opcional)</label>
+        <select id="programa_id" formControlName="programa_id">
+          <option [ngValue]="null">Nenhum (pode ser adicionado depois)</option> 
+          @for(prog of programas(); track prog.id) {
+            <option [ngValue]="prog.id">{{ prog.ementa }}</option>
+          }
+        </select>
+      </div>
+
       <div class="form-row">
+        <div class="form-field">
+          <label for="carga_horaria">Carga Horária</label>
+           <input id="carga_horaria" type="number" formControlName="carga_horaria">
+        </div>
         <div class="form-field">
           <label for="tipo">Tipo</label>
           <select id="tipo" formControlName="tipo">
-            <option value="EAD">EAD</option>
+             <option value="EAD">EAD</option>
             <option value="PRESENCIAL">PRESENCIAL</option>
           </select>
         </div>
@@ -32,7 +47,7 @@
           <select id="classificacao" formControlName="classificacao">
             <option value="TEORICA">TEORICA</option>
             <option value="PRATICA">PRATICA</option>
-            <option value="ESTAGIO">ESTAGIO</option>
+             <option value="ESTAGIO">ESTAGIO</option>
           </select>
         </div>
       </div>

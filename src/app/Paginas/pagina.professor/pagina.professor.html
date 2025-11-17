@@ -10,8 +10,10 @@
           <th class="col-nome">Nome</th>
           <th class="col-instituicao">Instituição</th>
           <th class="col-registro">Registro</th>
+          <th class="col-data">Data de cadastro</th>
           <th class="col-status">Status</th>
-          <th class="col-actions" *ngIf="isAdmin">Ações</th>
+          <th class="col-actions" 
+ *ngIf="isAdmin">Ações</th>
         </tr>
       </thead>
       <tbody>
@@ -19,20 +21,22 @@
         <tr>
           <td>
             <div class="name-column">
-             <span
-                  class="avatar"
-                  [style.background-image]="'url(https://placehold.co/36x36/888/fff?text=' + (professor.nome_completo.charAt(0) || '') + ')'"
-                ></span>
-                {{ professor.nome_completo }}
+              <span class="avatar"
+                style="background-image: url('https://placehold.co/36x36/888/fff?text={{professor.nomeCompleto?.charAt(0)}}')"></span>
+    
+             {{ professor.nomeCompleto }}
             </div>
           </td>
-          <td>{{ professor.escola_vinculada }}</td>
-          <td>{{ professor.numero_registro }}</td>
+          <td>{{ professor.escolaVinculada }}</td>
+          <td>{{ professor.numeroRegistro }}</td>
+          <td>{{ professor.dataCadastro |
+ date:'dd/MM/yyyy' }}</td>
           <td>
             <div class="status-column">
               <span class="status-indicator" [class.active]="professor.ativo"
                 [class.inactive]="!professor.ativo"></span>
-              <span>{{ professor.ativo ? 'Ativo' : 'Inativo' }}</span>
+              <span>{{ professor.ativo ?
+ 'Ativo' : 'Inativo' }}</span>
             </div>
           </td>
           <td *ngIf="isAdmin">
@@ -41,7 +45,8 @@
           </td>
         </tr>
         } @empty {
-        <tr>
+      
+         <tr>
           <td [attr.colspan]="isAdmin ? 6 : 5" style="text-align: center; padding: 20px;">Nenhum professor encontrado.</td>
         </tr>
         }

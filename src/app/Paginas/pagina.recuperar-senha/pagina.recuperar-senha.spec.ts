@@ -1,18 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PaginaRecuperarSenha } from './pagina.recuperar-senha';
+import { RecuperarSenhaComponent } from './pagina.recuperar-senha';
 
 describe('PaginaRecuperarSenha', () => {
-  let component: PaginaRecuperarSenha;
-  let fixture: ComponentFixture<PaginaRecuperarSenha>;
-
+  let component: RecuperarSenhaComponent;
+  let fixture: ComponentFixture<RecuperarSenhaComponent>;   
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PaginaRecuperarSenha]
+      imports: [RecuperarSenhaComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PaginaRecuperarSenha);
+    fixture = TestBed.createComponent(RecuperarSenhaComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
